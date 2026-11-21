@@ -1,0 +1,4 @@
+The files in this folder are PDF.js 6.1.200 by the Mozilla Foundation and contributors,
+used under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Source: https://github.com/mozilla/pdf.js
+Licences for the bundled decoders are in the wasm folder (LICENSE_* files) and iccs/LICENSE.

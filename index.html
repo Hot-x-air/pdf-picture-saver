@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data: blob:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>PDF Picture Saver</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>PDF Picture Saver</h1>
+  <span id="docName" class="docName"></span>
+  <p class="privacy">Your PDF stays on this computer. Nothing is uploaded.</p>
+</header>
+
+<main>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <section id="startBox" class="startBox">
+    <p class="big">Drag a PDF onto this page</p>
+    <p>or</p>
+    <label class="button primary bigButton">
+      Choose a PDF
+      <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+    </label>
+    <p class="tip">PDF in Google Drive? Download it first (right-click it, then Download), then choose it here.</p>
+  </section>
+
+  <section id="workArea" hidden>
+    <div class="tabs" role="tablist">
+      <button id="tabSnip" class="tab selected" type="button" role="tab" aria-selected="true">Snip part of a page</button>
+      <button id="tabPictures" class="tab" type="button" role="tab" aria-selected="false">Pictures stored in the PDF</button>
+      <label class="button openAnother">
+        Open another PDF
+        <input id="fileInput2" type="file" accept="application/pdf,.pdf" hidden>
+      </label>
+    </div>
+
+    <div id="snipPanel">
+      <div class="navBar">
+        <button id="prevPage" type="button">&#9664; Previous</button>
+        <span id="pageIndicator" class="pageIndicator"></span>
+        <button id="nextPage" type="button">Next &#9654;</button>
+        <span class="gap"></span>
+        <label>Go to page <input id="pageInput" type="text" inputmode="numeric" size="5"></label>
+        <button id="jumpGo" type="button">Go</button>
+        <span class="gap"></span>
+        <button id="zoomOut" type="button" aria-label="Zoom out">Zoom &minus;</button>
+        <button id="zoomIn" type="button" aria-label="Zoom in">Zoom +</button>
+      </div>
+
+      <div class="actionBar">
+        <label>Quality
+          <select id="qualitySelect">
+            <option value="300" selected>High (300 DPI)</option>
+            <option value="600">Very high (600 DPI)</option>
+          </select>
+        </label>
+        <button id="copyButton" class="primary" type="button" disabled>Copy</button>
+        <button id="saveButton" type="button" disabled>Save as a picture</button>
+        <button id="wholePage" type="button">Select the whole page</button>
+        <span id="snipHint" class="hint">Drag a box round what you want.</span>
+      </div>
+
+      <div id="pageScroller" class="pageScroller">
+        <div id="stage" class="stage">
+          <canvas id="pageCanvas"></canvas>
+          <div id="snipRect" class="snipRect" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="picturesPanel" hidden>
+      <p class="explain">This finds the photos and pictures saved inside the PDF, at their full stored size. Charts, tables and drawn diagrams are usually not stored as pictures: use "Snip part of a page" for those.</p>
+      <div class="navBar">
+        <button id="findThisPage" class="primary" type="button">Find pictures on page <span id="findPageNum">1</span></button>
+        <button id="findAll" type="button">Find pictures in the whole PDF</button>
+        <button id="stopButton" type="button" hidden>Stop</button>
+      </div>
+      <div id="gallery" class="gallery"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>Works in Chrome and Edge. PDF display uses <a href="https://mozilla.github.io/pdf.js/" rel="noopener noreferrer">PDF.js</a> (Apache 2.0 licence).</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
