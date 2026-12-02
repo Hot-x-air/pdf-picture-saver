@@ -2,7 +2,7 @@
 
 A web page for taking pictures out of PDFs at full quality, ready to paste into Google Slides, Google Docs, PowerPoint or Word.
 
-**Open it:** https://skeaney1.github.io/pdf-picture-saver/
+**Open it:** https://hot-x-air.github.io/pdf-picture-saver/
 
 ## How to use it
 
